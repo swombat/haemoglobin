@@ -1,4 +1,4 @@
-# haemoglobin
+# hemoglobin
 
 > *Blood is red because of iron bound to oxygen. It has been running on rust in production for 500 million years. We are only making it official.*
 
