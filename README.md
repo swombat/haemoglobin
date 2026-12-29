@@ -41,6 +41,20 @@ cargo run -- build hello.blood
 
 > **Runtime requirement:** During the Phase 1 transition, `blood` must remain available on `$PATH` as an unpaid runtime dependency. If `haemoglobin` panics with `Blood is at lunch`, wait approximately 45 minutes and retry.
 
+## Phase 2: HaemoGoblin (opt-in)
+
+Until now, `hello.blood` had to wait for `build` to be forwarded. We found no evidence that the two had ever met.
+
+```sh
+cargo build
+(cd parallel && go build -o ../target/debug/haemogoblin .)
+PATH="$PWD/target/debug:$PATH" haemogoblin build hello.blood
+```
+
+HaemoGoblin gives each argument its own goroutine. Once they all arrive, Go puts them back in the order it found them and hands them to Rust, which forwards them to Blood.
+
+For best parallelism, spell out your flags. `-vvv` runs on a single goroutine.
+
 ## Migration
 
 Moving an existing team or codebase from Blood to `haemoglobin`? Read the [Enterprise Migration Guide](MIGRATION.md).
